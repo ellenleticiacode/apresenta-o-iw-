@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Interactive Presentation - Programming and Technology</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            background-color: #f3f4f6;
+            overflow: hidden;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            display: flex;
+            position: relative;
+            background-color: #ffffff;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        /* Slide Styles */
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        /* Navigation Buttons */
+        .nav-buttons {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid #4f46e5;
+            background-color: white;
+            color: #4f46e5;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.2);
+        }
+
+        .nav-btn:hover {
+            background-color: #4f46e5;
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+        }
+
+        .nav-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .nav-btn.disabled:hover {
+            background-color: white;
+            color: #4f46e5;
+            transform: scale(1);
+        }
+
+        /* Slide Counter */
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background-color: #4f46e5;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            z-index: 100;
+            font-size: 14px;
+        }
+
+        /* ========== SLIDE 1 - COVER ========== */
+        .slide-1 {
+            background-color: #111827;
+            flex-direction: row;
+        }
+
+        .slide-1 .content-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: row;
+            height: 100%;
+        }
+
+        .slide-1 .left-panel {
+            flex: 0 0 55%;
+            background-color: #1e1b4b;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 80px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .slide-1 .right-panel {
+            flex: 1;
+            position: relative;
+            background-color: #000;
+        }
+
+        .slide-1 .right-panel img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+        }
+
+        .accent-bar {
+            position: absolute;
+            left: 0;
+            top: 10%;
+            bottom: 10%;
+            width: 12px;
+            background-color: #8b5cf6;
+            border-top-right-radius: 6px;
+            border-bottom-right-radius: 6px;
+        }
+
+        .tech-decor {
+            position: absolute;
+            right: -50px;
+            bottom: -50px;
+            font-size: 300px;
+            color: rgba(255, 255, 255, 0.03);
+            transform: rotate(-15deg);
+        }
+
+        .glass-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px 30px;
+            border-radius: 12px;
+            border-left: 4px solid #8b5cf6;
+            margin-top: 60px;
+            display: inline-flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* ========== SLIDE 2, 4, 5 - TWO COLUMN ========== */
+        .slide-2, .slide-4, .slide-5 {
+            flex-direction: row;
+        }
+
+        .content-left {
+            flex: 0 0 50%;
+            padding: 60px 70px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .content-right {
+            flex: 1;
+            position: relative;
+            height: 100%;
+            background-color: #1e1b4b;
+            overflow: hidden;
+        }
+
+        .content-right img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.85;
+            mix-blend-mode: overlay;
+        }
+
+        .bullet-point {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .bullet-point:nth-child(1) { animation-delay: 0.2s; }
+        .bullet-point:nth-child(2) { animation-delay: 0.4s; }
+        .bullet-point:nth-child(3) { animation-delay: 0.6s; }
+
+        .bullet-icon {
+            flex-shrink: 0;
+            width: 50px;
+            height: 50px;
+            background-color: #e0e7ff;
+            color: #4f46e5;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-right: 24px;
+            box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.1), 0 2px 4px -1px rgba(79, 70, 229, 0.06);
+        }
+
+        .accent-corner {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 150px;
+            height: 150px;
+            background-color: #4f46e5;
+            clip-path: polygon(0 0, 100% 0, 0 100%);
+            opacity: 0.1;
+        }
+
+        .code-overlay {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-family: 'Courier New', monospace;
+            color: rgba(255, 255, 255, 0.1);
+            font-size: 60px;
+            font-weight: bold;
+            pointer-events: none;
+        }
+
+        .tech-overlay {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-family: 'Montserrat', sans-serif;
+            color: rgba(255, 255, 255, 0.1);
+            font-size: 60px;
+            font-weight: 900;
+            pointer-events: none;
+            letter-spacing: -2px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========== SLIDE 3 - FULL WIDTH DARK ========== */
+        .slide-3 {
+            flex-direction: column;
+            background-color: #0f172a;
+            padding: 60px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tech-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            z-index: 0;
+        }
+
+        .ring-1 { width: 600px; height: 600px; top: -200px; right: -100px; }
+        .ring-2 { width: 800px; height: 800px; top: -300px; right: -200px; border-width: 1px; opacity: 0.5; }
+
+        .code-snippet {
+            position: absolute;
+            font-family: 'Courier New', monospace;
+            color: rgba(99, 102, 241, 0.1);
+            font-size: 16px;
+            line-height: 1.6;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .snippet-left { top: 200px; left: 40px; }
+        .snippet-right { bottom: 100px; right: 40px; text-align: right; }
+
+        .content-wrapper-slide3 {
+            position: relative;
+            z-index: 10;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background-color: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            color: white;
+        }
+
+        .card-icon-wrapper {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 40px;
+        }
+
+        .syntax-box {
+            background-color: #1e1b4b;
+            border-left: 4px solid #8b5cf6;
+            padding: 20px 30px;
+            border-radius: 0 12px 12px 0;
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+            width: fit-content;
+        }
+
+        /* ========== SLIDE 6 - CONCLUSION ========== */
+        .slide-6 {
+            flex-direction: column;
+            background-color: #0f172a;
+            padding: 50px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bg-glow {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            border-radius: 50%;
+            background-color: rgba(79, 70, 229, 0.15);
+            filter: blur(80px);
+            z-index: 0;
+        }
+
+        .glow-top-right { top: -200px; right: -200px; }
+        .glow-bottom-left { bottom: -300px; left: -200px; background-color: rgba(139, 92, 246, 0.1); }
+
+        .grid-pattern {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 0;
+            opacity: 0.5;
+        }
+
+        .content-wrapper-slide6 {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .highlight-card {
+            background-color: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            height: 100%;
+            color: white;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-5px);
+            background-color: rgba(30, 41, 59, 0.9);
+            border-color: rgba(99, 102, 241, 0.5);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        .icon-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+        }
+
+        .final-message-box {
+            background-color: #4f46e5;
+            color: white;
+            padding: 20px 40px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.4);
+            margin-top: 40px;
+            align-self: center;
+        }
+
+        /* Flex Grid for cards */
+        .cards-grid {
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+            margin: 40px 0;
+            width: 100%;
+        }
+
+        .cards-grid.grid-3 > div {
+            flex: 1;
+        }
+
+        .cards-grid.grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+
+        .code-example {
+            background-color: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 10px;
+            padding: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            color: #818cf8;
+            margin-top: 12px;
+            line-height: 1.4;
+            overflow-x: auto;
+            max-height: 100px;
+            overflow-y: auto;
+        }
+
+        .tooltip-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #8b5cf6;
+            color: white;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(139, 92, 246, 0.3);
+        }
+
+        .tooltip-btn:hover {
+            background-color: #a78bfa;
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px -1px rgba(139, 92, 246, 0.5);
+        }
+
+        .tooltip-content {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            width: 280px;
+            background-color: #1e1b4b;
+            border: 2px solid #8b5cf6;
+            border-radius: 12px;
+            padding: 16px;
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            white-space: normal;
+        }
+
+        .tooltip-btn:hover .tooltip-content {
+            transform: translateX(-50%) scale(1);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .tooltip-content .tooltip-icon {
+            color: #a78bfa;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .tooltip-content h4 {
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .tooltip-content p {
+            color: #c4b5fd;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        /* Modal Styles for Sandwich */
+        .sandwich-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .sandwich-modal.show {
+            display: flex;
+        }
+
+        .sandwich-modal-content {
+            position: relative;
+            background-color: white;
+            border-radius: 16px;
+            padding: 20px;
+            max-width: 90vw;
+            max-height: 90vh;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.3s ease;
+        }
+
+        .sandwich-modal img {
+            width: 100%;
+            height: auto;
+            max-width: 600px;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .sandwich-modal-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            background-color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .sandwich-modal-close:hover {
+            background-color: #f3f4f6;
+            transform: scale(1.1);
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Buttons -->
+    <div class="nav-buttons">
+        <button class="nav-btn" id="prevBtn" onclick="previousSlide()" title="Previous Slide">
+            <i class="fas fa-chevron-up"></i>
+        </button>
+        <button class="nav-btn" id="nextBtn" onclick="nextSlide()" title="Next Slide">
+            <i class="fas fa-chevron-down"></i>
+        </button>
+    </div>
+
+    <!-- Slide Counter -->
+    <div class="slide-counter">
+        <span id="currentSlide">1</span> / <span id="totalSlides">6</span>
+    </div>
+
+    <!-- ========== SLIDE 1 - COVER ========== -->
+    <div class="slide slide-container slide-1 active" id="slide-1">
+        <div class="content-wrapper">
+            <div class="left-panel">
+                <div class="accent-bar"></div>
+                <i class="fas fa-code tech-decor"></i>
+                <div class="mb-6 flex items-center space-x-3">
+                    <span class="bg-indigo-600 text-white px-3 py-1 rounded text-sm font-bold tracking-wider uppercase">Technology</span>
+                    <span class="text-indigo-300 text-sm font-semibold tracking-wider uppercase">Presentation</span>
+                </div>
+                <h1 class="text-white text-6xl font-black leading-tight mb-6" style="font-family: 'Montserrat', sans-serif;">
+                    Programming and Technology in Our Daily Life
+                </h1>
+                <p class="text-indigo-200 text-xl font-light leading-relaxed max-w-lg">
+                    Exploring how code and innovation shape the way we live, work, and communicate.
+                </p>
+                <div class="glass-card">
+                    <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center text-indigo-900 text-2xl overflow-hidden">
+                        <img src="foto-perfil.jpeg" alt="Ellen Leticia" style="width: 100%; height: 100%; object-fit: cover;" />
+                    </div>
+                    <div>
+                        <p class="text-white text-lg font-bold block mb-1">Ellen Leticia</p>
+                        <p class="text-indigo-200 text-sm block">Presenter • Projeto IW / socializing 2026</p>
+                    </div>
+                </div>
+            </div>
+            <div class="right-panel">
+                <img alt="Coding workspace with laptop and coffee" src="https://page.gensparksite.com/slides_images/2e25d61bce091b91e11ba1a50f580eb4.webp" />
+                <div style="position: absolute; inset: 0; background-color: rgba(76, 29, 149, 0.25);"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== SLIDE 2 - What is Programming ========== -->
+    <div class="slide slide-container slide-2" id="slide-2">
+        <div class="accent-corner"></div>
+        <div class="code-overlay">&lt;/&gt;</div>
+        <div class="content-left">
+            <div class="mb-4">
+                <p class="inline-block px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-xs font-bold tracking-widest uppercase">
+                    Basic Concepts
+                </p>
+            </div>
+            <h2 class="text-5xl font-black text-gray-900 mb-8 leading-tight" style="font-family: 'Montserrat', sans-serif;">
+                What is<br /><span class="text-indigo-600">Programming?</span>
+            </h2>
+            <div class="space-y-2">
+                <div class="bullet-point">
+                    <div class="bullet-icon">
+                        <i class="fas fa-terminal"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">Giving Instructions</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Programming is the process of providing step-by-step instructions for a computer to execute.
+                        </p>
+                    </div>
+                </div>
+                <div class="bullet-point">
+                    <div class="bullet-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">Command and Action</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            It tells the computer exactly what to do, when to do it, and how to respond to interactions.
+                        </p>
+                    </div>
+                </div>
+                <div class="bullet-point">
+                    <div class="bullet-icon">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">Digital Creation</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            We use programming to create everything digital: websites, applications, games, and complex software.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="content-right">
+            <div style="position: absolute; inset: 0; background-color: #312e81;"></div>
+            <img alt="Laptop screen showing lines of code" src="https://page.gensparksite.com/slides_images/1591811293848e15630becccb82d51fa.jpg" />
+            <div class="absolute bottom-10 right-10 text-white text-right max-w-xs">
+                <div class="w-16 h-1 bg-indigo-500 mb-4 ml-auto"></div>
+                <p class="text-sm font-light italic opacity-80">
+                    "The computer does what you tell it, not what you want."
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== SLIDE 3 - Programming Languages with Code Examples ========== -->
+    <div class="slide slide-container slide-3" id="slide-3">
+        <div class="tech-ring ring-1"></div>
+        <div class="tech-ring ring-2"></div>
+        <div class="code-snippet snippet-left">
+            <p>// Example: Simple Function</p>
+            <p>function calculate(a, b) {</p>
+            <p>  return a + b;</p>
+            <p>}</p>
+            <p>result = calculate(5, 3);</p>
+            <p>// Result: 8</p>
+        </div>
+        <div class="content-wrapper-slide3">
+            <div class="header">
+                <div class="mb-4">
+                    <span class="bg-indigo-600 text-white px-3 py-1 rounded text-xs font-bold tracking-wider uppercase shadow-lg">
+                        Fundamentals
+                    </span>
+                </div>
+                <h2 class="text-4xl font-black text-white mb-4 leading-tight" style="font-family: 'Montserrat', sans-serif;">
+                    What is a <span class="text-indigo-400">Programming Language?</span>
+                </h2>
+                <p class="text-indigo-100 text-xl font-light max-w-3xl leading-relaxed">
+                    It's the bridge between humans and machines. Just like we use languages to communicate, we use programming languages to share our ideas with computers.
+                </p>
+            </div>
+            <div class="cards-grid grid-3">
+                <div class="card">
+                    <div class="card-icon-wrapper text-yellow-400">
+                        <i class="fab fa-python"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2" style="font-family: 'Montserrat', sans-serif;">Python</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Easy to read and learn. Widely used in AI and data science.
+                    </p>
+                    <div class="code-example">name = "Ellen"<br/>age = 18<br/>print(name + " is " + str(age))<br/># Output: Ellen is 18</div>
+                </div>
+                <div class="card">
+                    <div class="card-icon-wrapper text-yellow-300">
+                        <i class="fab fa-js"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2" style="font-family: 'Montserrat', sans-serif;">JavaScript</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        The language of the web. Makes sites interactive and dynamic.
+                    </p>
+                    <div class="code-example">let name = "Ellen";<br/>let age = 18;<br/>console.log(name + " is " + age);<br/>// Output: Ellen is 18</div>
+                </div>
+                <div class="card">
+                    <div class="card-icon-wrapper text-red-400">
+                        <i class="fab fa-java"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2" style="font-family: 'Montserrat', sans-serif;">Java</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Robust and widely used in enterprises and Android.
+                    </p>
+                    <div class="code-example">String name = "Ellen";<br/>int age = 18;<br/>System.out.println(name + " is " + age);<br/>// Output: Ellen is 18</div>
+                </div>
+            </div>
+            <div class="flex justify-center">
+                <button class="tooltip-btn" title="Click for more info">
+                    <i class="fas fa-lightbulb"></i>
+                    <div class="tooltip-content">
+                        <div class="tooltip-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h4>Same Purpose, Different Syntax</h4>
+                        <p>Even with different ways programming languages are written, they all work for the same purpose: to instruct computers and solve problems.</p>
+                    </div>
+                </button>
+            </div>
+                    <div class="mr-6 text-indigo-400 text-3xl">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold text-lg mb-1">Rules and Syntax</h4>
+                        <p class="text-indigo-200 text-sm">
+                            Computers don't "guess". Each language has strict rules (syntax) that must be followed perfectly for code to work.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== SLIDE 4 - Introduction to Coding ========== -->
+    <div class="slide slide-container slide-4" id="slide-4">
+        <div class="accent-corner"></div>
+        <div class="code-overlay">{ }</div>
+        <div class="code-snippet snippet-right">
+            <p>// Basic Calculator</p>
+            <p>let num1 = 10;</p>
+            <p>let num2 = 5;</p>
+            <p>let sum = num1 + num2;</p>
+            <p>let diff = num1 - num2;</p>
+            <p>let prod = num1 * num2;</p>
+            <p>// sum: 15, diff: 5, prod: 50</p>
+        </div>
+        <div class="content-left">
+            <div class="mb-4">
+                <p class="inline-block px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-xs font-bold tracking-widest uppercase">
+                    Logic &amp; Practice
+                </p>
+            </div>
+            <h2 class="text-5xl font-black text-gray-900 mb-8 leading-tight" style="font-family: 'Montserrat', sans-serif;">
+                Introduction to<br /><span class="text-indigo-600">Coding</span>
+            </h2>
+            <div class="space-y-2">
+                <div class="bullet-point">
+                    <div class="bullet-icon">
+                        <i class="fas fa-keyboard"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">Writing Instructions</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Coding is writing specific commands using a programming language machines understand.
+                        </p>
+                    </div>
+                </div>
+                <div class="bullet-point">
+                    <div class="bullet-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">Logic and Problem-Solving</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            It's not just typing; it uses pure logic and problem-solving skills (algorithms).
+                        </p>
+                    </div>
+                </div>
+                <div class="bullet-point">
+                    <div class="bullet-icon">
+                        <i class="fas fa-check-double"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">Task Execution</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Code helps computers process data and perform complex tasks correctly and automatically.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <button id="sandwichBtn" onclick="showSandwichModal()" style="margin-top: 30px; padding: 12px 24px; background-color: #4f46e5; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.3);">
+                🍴 Ver Sanduíche
+            </button>
+        </div>
+        <div class="content-right">
+            <div style="position: absolute; inset: 0; background-color: #312e81;"></div>
+            <img alt="Computer screen showing logic and code" src="https://page.gensparksite.com/slides_images/8bda4639608b52a4899cea5c80696613.webp" />
+            <div class="absolute bottom-10 right-10 text-white text-right max-w-xs">
+                <div class="w-16 h-1 bg-indigo-500 mb-4 ml-auto"></div>
+                <p class="text-sm font-light italic opacity-80">
+                    "Solve the problem first. Then, write the code."
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== SLIDE 5 - Technology in Daily Life ========== -->
+    <div class="slide slide-container slide-5" id="slide-5">
+        <div class="accent-corner"></div>
+        <div class="tech-overlay">TECH</div>
+        <div class="content-left">
+            <div class="mb-4">
+                <p class="inline-block px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-xs font-bold tracking-widest uppercase">
+                    Modern Life
+                </p>
+            </div>
+            <h2 class="text-5xl font-black text-gray-900 mb-8 leading-tight" style="font-family: 'Montserrat', sans-serif;">
+                Technology in Our<br /><span class="text-indigo-600">Daily Life</span>
+            </h2>
+            <div class="space-y-2">
+                <div class="bullet-point">
+                    <div class="bullet-icon">
+                        <i class="fas fa-mobile-screen-button"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">Essential Tools</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Smartphones, internet, and apps are indispensable parts of our routine, connecting us 24/7.
+                        </p>
+                    </div>
+                </div>
+                <div class="bullet-point">
+                    <div class="bullet-icon">
+                        <i class="fas fa-share-nodes"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">Global Connection</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Social media and messaging apps transformed how we communicate with friends and family worldwide.
+                        </p>
+                    </div>
+                </div>
+                <div class="bullet-point">
+                    <div class="bullet-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">Productivity &amp; Learning</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Technology is essential for research, studying, remote work, and organizing daily tasks.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="content-right">
+            <div style="position: absolute; inset: 0; background-color: #3730a3;"></div>
+            <img alt="Smartphone with social media and app icons" src="https://page.gensparksite.com/slides_images/1cceca79f839977341e337bbabbc6877.webp" />
+            <div class="absolute bottom-10 right-10 text-white text-right max-w-xs">
+                <div class="w-16 h-1 bg-indigo-400 mb-4 ml-auto"></div>
+                <p class="text-sm font-light italic opacity-90">
+                    "Technology connects people, ideas, and opportunities instantly."
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== SLIDE 6 - Conclusion ========== -->
+    <div class="slide slide-container slide-6" id="slide-6">
+        <div class="bg-glow glow-top-right"></div>
+        <div class="bg-glow glow-bottom-left"></div>
+        <div class="grid-pattern"></div>
+        <div class="content-wrapper-slide6">
+            <div class="text-center mb-10">
+                <p class="text-indigo-400 font-bold tracking-widest uppercase text-sm mb-3">Conclusion</p>
+                <h1 class="text-5xl font-black text-white leading-tight" style="font-family: 'Montserrat', sans-serif;">
+                    Why is Programming <span class="text-indigo-500">Important?</span>
+                </h1>
+            </div>
+            <div class="cards-grid grid-3">
+                <div class="highlight-card">
+                    <div class="icon-circle bg-blue-900 text-blue-400 border border-blue-700">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3" style="font-family: 'Montserrat', sans-serif;">Creates Solutions</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Programming allows us to turn complex problems into simple solutions, automating tasks and making life easier.
+                    </p>
+                </div>
+                <div class="highlight-card">
+                    <div class="icon-circle bg-purple-900 text-purple-400 border border-purple-700">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3" style="font-family: 'Montserrat', sans-serif;">Improves Technology</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        It's the foundation of all modern innovation. Without code, we wouldn't have smartphones, AI, or the internet.
+                    </p>
+                </div>
+                <div class="highlight-card">
+                    <div class="icon-circle bg-emerald-900 text-emerald-400 border border-emerald-700">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3" style="font-family: 'Montserrat', sans-serif;">Future Opportunities</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        The job market increasingly seeks these skills. It's an essential career for the future.
+                    </p>
+                </div>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="final-message-box">
+                    <i class="fas fa-check-circle text-2xl"></i>
+                    <p class="text-lg font-semibold">Programming is essential for the future.</p>
+                </div>
+                <div class="mt-8 text-center">
+                    <p class="text-white text-lg font-light italic">"Thank you for listening!"</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sandwich Modal -->
+    <div class="sandwich-modal" id="sandwichModal">
+        <div class="sandwich-modal-content">
+            <button class="sandwich-modal-close" onclick="closeSandwichModal()">✕</button>
+            <img src="lanche.jpeg" alt="Delicioso sanduíche" />
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 6;
+
+        function updateSlideDisplay() {
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.classList.remove('active');
+            });
+
+            document.getElementById(`slide-${currentSlide}`).classList.add('active');
+            document.getElementById('currentSlide').textContent = currentSlide;
+
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            if (currentSlide === 1) {
+                prevBtn.classList.add('disabled');
+                prevBtn.onclick = null;
+            } else {
+                prevBtn.classList.remove('disabled');
+                prevBtn.onclick = previousSlide;
+            }
+
+            if (currentSlide === totalSlides) {
+                nextBtn.classList.add('disabled');
+                nextBtn.onclick = null;
+            } else {
+                nextBtn.classList.remove('disabled');
+                nextBtn.onclick = nextSlide;
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                updateSlideDisplay();
+            }
+        }
+
+        function previousSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                updateSlideDisplay();
+            }
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowDown') {
+                nextSlide();
+            } else if (event.key === 'ArrowUp') {
+                previousSlide();
+            }
+        });
+
+        function showSandwichModal() {
+            document.getElementById('sandwichModal').classList.add('show');
+        }
+
+        function closeSandwichModal() {
+            document.getElementById('sandwichModal').classList.remove('show');
+        }
+
+        document.getElementById('sandwichModal').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeSandwichModal();
+            }
+        });
+
+        updateSlideDisplay();
+    </script>
+</body>
+</html>
